@@ -1,0 +1,492 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Glow Beauty</title>
+  <meta
+    name="description"
+    content="Loja de beleza e salão com maquiagem, skincare, haircare, perfumes e agendamento de serviços em São Paulo."
+  />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Atelier Glow Beauty">
+        <span class="brand-mark"></span>
+        <span class="brand-copy">
+          <strong>Atelier Glow</strong>
+          <small>Beauty & Salon</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Menu principal">
+        <a href="#hero" class="nav-link active">Início</a>
+        <a href="#shop" class="nav-link">Loja</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#agenda" class="nav-link">Agendar</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-button" id="cart-button" type="button" aria-label="Abrir carrinho">
+          <span>Carrinho</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <div>
+        <p class="cart-eyebrow">Seu carrinho</p>
+        <h2>Pedido</h2>
+      </div>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <div class="cart-body">
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty">Seu carrinho está vazio.</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-line">
+        <span>Total</span>
+        <strong id="cart-total">R$ 0</strong>
+      </div>
+      <button class="btn btn-dark btn-full" id="whatsapp-order" type="button">Enviar pedido no WhatsApp</button>
+      <button class="btn btn-light btn-full" id="clear-cart" type="button">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Loja online + salão de beleza</p>
+          <h1>Beleza para comprar, viver e agendar.</h1>
+          <p class="hero-text">
+            Uma marca pensada para funcionar de verdade: loja com maquiagem, skincare, haircare e perfumes,
+            além de um salão com serviços de cabelo, unhas e maquiagem profissional.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-dark">Comprar produtos</a>
+            <a href="#agenda" class="btn btn-pink">Agendar serviço</a>
+          </div>
+
+          <div class="hero-tags">
+            <span>Makeup</span>
+            <span>Skincare</span>
+            <span>Haircare</span>
+            <span>Perfume</span>
+            <span>Salon</span>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <figure class="hero-main-image">
+            <img
+              src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80"
+              alt="Mulher em produção de beleza"
+            />
+          </figure>
+          <figure class="hero-side-image">
+            <img
+              src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+              alt="Produtos de maquiagem em bancada"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-strip">
+      <div class="container feature-grid">
+        <article class="feature-card reveal">
+          <strong>Loja com compra rápida</strong>
+          <p>Adicione itens ao carrinho e envie tudo pelo WhatsApp em um clique.</p>
+        </article>
+        <article class="feature-card reveal">
+          <strong>Serviços mais procurados</strong>
+          <p>Cabelo, unhas, maquiagem e tratamentos em um só espaço.</p>
+        </article>
+        <article class="feature-card reveal">
+          <strong>Marca mais comercial</strong>
+          <p>Visual claro, catálogo organizado e navegação pensada para conversão.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Loja</p>
+          <h2>Compre por categoria e monte seu pedido.</h2>
+          <p>Seleção de produtos com foco comercial, navegação rápida e carrinho integrado ao WhatsApp.</p>
+        </div>
+
+        <div class="filter-row reveal">
+          <button class="filter-button is-active" type="button" data-filter="all">Todos</button>
+          <button class="filter-button" type="button" data-filter="makeup">Maquiagem</button>
+          <button class="filter-button" type="button" data-filter="skincare">Skincare</button>
+          <button class="filter-button" type="button" data-filter="haircare">Cabelos</button>
+          <button class="filter-button" type="button" data-filter="perfume">Perfumes</button>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <article class="product-card reveal" data-category="makeup" data-name="Base Soft Matte" data-price="89">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="Base líquida" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Maquiagem</p>
+              <h3>Base Soft Matte</h3>
+              <p class="product-description">Cobertura média, acabamento natural e textura confortável.</p>
+              <div class="product-bottom">
+                <strong>R$ 89</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="makeup" data-name="Lip Tint Rosé" data-price="42">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1583241800698-9bc8fe2c8f55?auto=format&fit=crop&w=900&q=80" alt="Lip tint" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Maquiagem</p>
+              <h3>Lip Tint Rosé</h3>
+              <p class="product-description">Cor leve e construção gradual para uso diário.</p>
+              <div class="product-bottom">
+                <strong>R$ 42</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="skincare" data-name="Sérum Glow Repair" data-price="119">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="Sérum facial" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Skincare</p>
+              <h3>Sérum Glow Repair</h3>
+              <p class="product-description">Hidratação, viço e textura leve para rotina diária.</p>
+              <div class="product-bottom">
+                <strong>R$ 119</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="skincare" data-name="Creme Hidra Calm" data-price="96">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80" alt="Creme hidratante" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Skincare</p>
+              <h3>Creme Hidra Calm</h3>
+              <p class="product-description">Hidratante facial com toque leve e acabamento macio.</p>
+              <div class="product-bottom">
+                <strong>R$ 96</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="haircare" data-name="Máscara Nutri Silk" data-price="74">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="Máscara capilar" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Cabelos</p>
+              <h3>Máscara Nutri Silk</h3>
+              <p class="product-description">Nutrição intensa, brilho e toque sedoso.</p>
+              <div class="product-bottom">
+                <strong>R$ 74</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="haircare" data-name="Óleo Finalizador Lumi" data-price="58">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=80" alt="Óleo capilar" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Cabelos</p>
+              <h3>Óleo Finalizador Lumi</h3>
+              <p class="product-description">Controle de frizz, brilho e finalização leve.</p>
+              <div class="product-bottom">
+                <strong>R$ 58</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="perfume" data-name="Eau de Parfum Blossom" data-price="159">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="Perfume elegante" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Perfumes</p>
+              <h3>Eau de Parfum Blossom</h3>
+              <p class="product-description">Fragrância floral ambarada com presença delicada.</p>
+              <div class="product-bottom">
+                <strong>R$ 159</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="perfume" data-name="Body Mist Soft Amber" data-price="67">
+            <figure class="product-media">
+              <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=900&q=80" alt="Body mist" />
+            </figure>
+            <div class="product-copy">
+              <p class="product-category">Perfumes</p>
+              <h3>Body Mist Soft Amber</h3>
+              <p class="product-description">Body splash suave, elegante e fresco.</p>
+              <div class="product-bottom">
+                <strong>R$ 67</strong>
+                <button class="add-to-cart" type="button">Adicionar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Serviços do salão</p>
+          <h2>Agende os atendimentos mais procurados em um fluxo simples.</h2>
+          <p>Cabelo, maquiagem e unhas em uma estrutura clara, elegante e fácil de navegar.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <h3>Corte de cabelo</h3>
+            <p>Consultoria, corte e finalização com leitura de formato e estilo.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Secagem e escova</h3>
+            <p>Escova lisa, modelada ou com movimento natural.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Prancha</h3>
+            <p>Finalização polida para rotina ou ocasião especial.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Tinte e coloração</h3>
+            <p>Retoque, tonalização, luzes e mudança de cor.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Tratamentos capilares</h3>
+            <p>Hidratação, nutrição, reconstrução e brilho.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Maquiagem profissional</h3>
+            <p>Produção social, festa, noiva e eventos.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Manicure</h3>
+            <p>Cuidado completo e esmaltação clássica.</p>
+          </article>
+          <article class="service-card reveal">
+            <h3>Pedicure</h3>
+            <p>Cuidados para pés e acabamento refinado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="agenda">
+      <div class="container booking-layout">
+        <div class="booking-copy reveal">
+          <p class="eyebrow">Agendar horário</p>
+          <h2>Escolha o serviço e envie sua solicitação.</h2>
+          <p>Nossa equipe confirma por WhatsApp ou telefone com base na disponibilidade do salão.</p>
+
+          <div class="booking-side-card">
+            <strong>Atendimento com hora marcada</strong>
+            <span>Melhor organização de agenda e experiência mais tranquila no espaço.</span>
+          </div>
+        </div>
+
+        <form class="booking-form reveal" id="booking-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+              <small class="error-message"></small>
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+              <small class="error-message"></small>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required />
+              <small class="error-message"></small>
+            </div>
+            <div class="field">
+              <label for="servico">Serviço</label>
+              <select id="servico" name="servico" required>
+                <option value="">Selecione</option>
+                <option>Corte de cabelo</option>
+                <option>Secagem e escova</option>
+                <option>Prancha</option>
+                <option>Tinte e coloração</option>
+                <option>Tratamento capilar</option>
+                <option>Maquiagem profissional</option>
+                <option>Manicure</option>
+                <option>Pedicure</option>
+              </select>
+              <small class="error-message"></small>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="data">Data desejada</label>
+              <input type="text" id="data" name="data" placeholder="Ex.: 24/04 à tarde" required />
+              <small class="error-message"></small>
+            </div>
+            <div class="field">
+              <label for="preferencia">Preferência</label>
+              <select id="preferencia" name="preferencia" required>
+                <option value="">Selecione</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+                <option>Primeiro horário disponível</option>
+              </select>
+              <small class="error-message"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensagem">Observações</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte brevemente o que você deseja"></textarea>
+            <small class="error-message"></small>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-full">Solicitar agendamento</button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contato">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Contato</p>
+          <h2>Loja, salão e atendimento em um só lugar.</h2>
+          <p>Fale com a equipe para compras, dúvidas ou confirmação de serviços.</p>
+
+          <div class="contact-meta">
+            <div>
+              <strong>Endereço</strong>
+              <span>Rua dos Pinheiros, 612 — Pinheiros, São Paulo - SP</span>
+            </div>
+            <div>
+              <strong>Telefone</strong>
+              <a href="tel:+551130308080">(11) 3030-8080</a>
+            </div>
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/5511987654321" target="_blank" rel="noopener noreferrer">(11) 98765-4321</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>Horários</h3>
+          <div class="contact-row">
+            <span>Seg a Sex</span>
+            <strong>09h às 20h</strong>
+          </div>
+          <div class="contact-row">
+            <span>Sábado</span>
+            <strong>09h às 18h</strong>
+          </div>
+          <div class="contact-row">
+            <span>Domingo</span>
+            <strong>Fechado</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <a href="#topo" class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-copy">
+            <strong>Atelier Glow</strong>
+            <small>Beauty & Salon</small>
+          </span>
+        </a>
+        <p class="footer-text">
+          Loja online de beleza com carrinho e pedido por WhatsApp, além de serviços de salão com agendamento rápido.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explorar</h3>
+        <ul>
+          <li><a href="#shop">Loja</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#agenda">Agendar</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="tel:+551130308080">(11) 3030-8080</a></li>
+          <li><a href="mailto:contato@atelierglow.com.br">contato@atelierglow.com.br</a></li>
+          <li><a href="https://wa.me/5511987654321" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Horários</h3>
+        <ul>
+          <li>Seg a Sex: 09h às 20h</li>
+          <li>Sábado: 09h às 18h</li>
+          <li>Domingo: Fechado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="current-year"></span> Atelier Glow Beauty. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
